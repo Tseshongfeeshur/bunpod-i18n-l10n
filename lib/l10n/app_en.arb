@@ -781,11 +781,7 @@
     "description": "terms"
   },
   "podcastProxy": "Podcast Index relay",
-  "podcastProxyDescription": "Use a relay when Podcast Index is difficult to reach.",
   "@podcastProxy": {
     "description": "Settings toggle for the optional Podcast Index relay."
-  },
-  "@podcastProxyDescription": {
-    "description": "Explains when to enable the Podcast Index relay."
   }
 }

@@ -586,8 +586,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get podcastProxy => 'Podcast Index relay';
-
-  @override
-  String get podcastProxyDescription =>
-      'Use a relay when Podcast Index is difficult to reach.';
 }

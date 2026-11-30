@@ -66,7 +66,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get toAnotherApp => '迁移到其他应用';
 
   @override
-  String get craftedBy => '用心制作';
+  String get craftedBy => 'Crafted by';
 
   @override
   String get followOnX => '在 X 上关注';
@@ -548,9 +548,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get podcastProxy => 'Podcast Index 中转代理';
-
-  @override
-  String get podcastProxyDescription => '无法直连 Podcast Index 时，可开启中转访问。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

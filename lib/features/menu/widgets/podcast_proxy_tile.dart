@@ -13,7 +13,6 @@ class PodcastProxyTile extends StatelessWidget {
     builder: (context, enabled) => MenuTile(
       icon: Icons.swap_calls_rounded,
       title: context.l10n.podcastProxy,
-      subtitle: context.l10n.podcastProxyDescription,
       onTap: () => cubit.setEnabled(!enabled),
       trailing: Switch(
         value: enabled,

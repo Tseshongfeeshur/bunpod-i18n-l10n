@@ -160,6 +160,5 @@
   "syncLine13": "收听中…",
   "cancel": "取消",
   "terms": "服务条款",
-  "podcastProxy": "Podcast Index 中转代理",
-  "podcastProxyDescription": "无法直连 Podcast Index 时，可开启中转访问。"
+  "podcastProxy": "Podcast Index 中转代理"
 }
