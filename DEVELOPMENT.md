@@ -9,13 +9,28 @@
 
 1. Copy `local.example.json` to `local.json`. It's gitignored, so your keys stay on your machine.
 2. Get a free API key and secret at [api.podcastindex.org](https://api.podcastindex.org) and add them to `local.json`.
-3. Create a Firebase project with iOS and Android apps, then fill in the `FIREBASE_` values. The app needs them to start.
+3. Optionally, create a Firebase project with iOS and Android apps and fill in the `FIREBASE_` values. Firebase powers remote update checks; missing configuration or initialization failures do not block startup.
 4. Optionally, add the `USERORIENT_` and `TELEGRAM_` values. They power the feedback board and launch failure reports.
 5. Run the app:
 
 ```bash
 flutter run --dart-define-from-file=local.json
 ```
+
+## Build a signed Android APK
+
+Configure your keystore in `android/key.properties`, then build with your local
+configuration (signing does not supply API keys):
+
+```bash
+flutter build apk --release --dart-define-from-file=local.json
+```
+
+Without Firebase configuration, the app skips Firebase and remote update checks.
+Podcast Index credentials are still required for resolving show details,
+subscribing to shows discovered through Apple, and OPML matching. Apple search
+results alone do not verify that Podcast Index is configured. Font preloading
+may also require network access on the first launch.
 
 ## Localization
 
@@ -52,3 +67,19 @@ content remain in their original language. UserOrient uses its built-in Chinese
 UI when opened in Chinese. Versionarte maintenance messages try `zh_Hans`,
 `zh-CN`, `zh`, then `en`; missing/blank messages use the local translated default.
 UI language does not change the podcast search region.
+
+## Podcast Index relay
+
+Settings → Preferences → Podcast Index relay enables the optional relay at
+`https://temproxy.ryanyuan.top/`. It is off by default, saved locally, and applies
+immediately to subsequent Podcast Index requests. For example:
+
+```
+https://temproxy.ryanyuan.top/https://api.podcastindex.org/api/1.0/podcasts/byitunesid
+```
+
+Query parameters and authentication headers are preserved. The relay must forward
+`X-Auth-Key`, `X-Auth-Date`, and `Authorization` to Podcast Index. The API secret
+is used locally to compute the signature; it is not sent as a header. Apple,
+RSS, cover images, and audio URLs do not use this relay. API credentials remain
+required. Already-running requests retain the route they started with.

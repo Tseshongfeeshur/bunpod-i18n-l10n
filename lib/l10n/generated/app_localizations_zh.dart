@@ -545,6 +545,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get terms => '服务条款';
+
+  @override
+  String get podcastProxy => 'Podcast Index 中转代理';
+
+  @override
+  String get podcastProxyDescription => '无法直连 Podcast Index 时，可开启中转访问。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

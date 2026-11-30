@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:bunpod/bunpod.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:userorient_flutter/userorient_flutter.dart';
@@ -47,7 +46,7 @@ abstract final class Bootstrap {
     await precacheLogos();
     await precacheFonts();
 
-    await Firebase.initializeApp(
+    final bool firebaseAvailable = await initializeOptionalFirebase(
       options: FirebaseConfig.currentPlatform,
     );
 
@@ -58,6 +57,6 @@ abstract final class Bootstrap {
       keepWatermark: true,
     );
 
-    await setupLocator();
+    await setupLocator(firebaseAvailable: firebaseAvailable);
   }
 }

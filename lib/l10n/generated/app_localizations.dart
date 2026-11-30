@@ -1059,6 +1059,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms'**
   String get terms;
+
+  /// Settings toggle for the optional Podcast Index relay.
+  ///
+  /// In en, this message translates to:
+  /// **'Podcast Index relay'**
+  String get podcastProxy;
+
+  /// Explains when to enable the Podcast Index relay.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a relay when Podcast Index is difficult to reach.'**
+  String get podcastProxyDescription;
 }
 
 class _AppLocalizationsDelegate

@@ -6,7 +6,7 @@ import 'package:versionarte/versionarte.dart';
 
 final GetIt locator = GetIt.instance;
 
-Future<void> setupLocator() async {
+Future<void> setupLocator({bool firebaseAvailable = false}) async {
   locator.registerSingleton<Dio>(buildDio());
   locator.registerSingleton<PodcastIndexRemoteData>(
     const PodcastIndexRemoteData(),
@@ -35,7 +35,13 @@ Future<void> setupLocator() async {
   );
   locator.registerSingleton<PlayerHandler>(await PlayerHandler.init());
   locator.registerSingleton<VersionarteProvider>(
-    const RemoteConfigVersionarteProvider(),
+    firebaseAvailable
+        ? const RemoteConfigVersionarteProvider()
+        : const DisabledVersionarteProvider(),
+  );
+
+  locator.registerSingleton<PodcastProxyCubit>(
+    PodcastProxyCubit(locator<PreferencesLocalData>()),
   );
 
   locator.registerSingleton<ThemeModeCubit>(ThemeModeCubit());
@@ -45,4 +51,12 @@ Future<void> setupLocator() async {
   locator.registerSingleton<SubscriptionsCubit>(SubscriptionsCubit());
   locator.registerSingleton<FeedCubit>(FeedCubit());
   locator.registerSingleton<PlayerCubit>(PlayerCubit());
+}
+
+/// No remote update policy is available for builds without Firebase.
+class DisabledVersionarteProvider extends VersionarteProvider {
+  const DisabledVersionarteProvider();
+
+  @override
+  DistributionManifest? getDistributionManifest() => null;
 }

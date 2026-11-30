@@ -8,12 +8,26 @@ const String _lastEpisode = 'last_episode';
 const String _themeMode = 'theme_mode';
 const String _channelSeeds = 'channel_seeds';
 const String _lastSeenVersion = 'last_seen_version';
+const String _podcastProxyEnabled = 'podcast_proxy_enabled';
 const String _welcomed = 'welcomed';
 
 class PreferencesLocalData {
   const PreferencesLocalData({required this.sharedPreferences});
 
   final SharedPreferences sharedPreferences;
+
+  bool get podcastProxyEnabled =>
+      sharedPreferences.getBool(_podcastProxyEnabled) ?? false;
+
+  Future<void> cachePodcastProxyEnabled(bool enabled) async {
+    final saved = await sharedPreferences.setBool(
+      _podcastProxyEnabled,
+      enabled,
+    );
+    if (!saved) {
+      throw StateError('Could not save Podcast Index proxy preference');
+    }
+  }
 
   Episode? get lastEpisode {
     final String? json = sharedPreferences.getString(_lastEpisode);

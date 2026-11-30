@@ -78,6 +78,7 @@ class _BodyState extends State<_Body> {
         MenuSection(
           label: context.l10n.preferences,
           children: [
+            PodcastProxyTile(cubit: locator<PodcastProxyCubit>()),
             MenuTile(
               icon: Icons.language_rounded,
               title: context.l10n.language,

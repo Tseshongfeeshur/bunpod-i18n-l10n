@@ -18,7 +18,7 @@
   "fromAnotherApp": "从其他应用导入",
   "moveOut": "导出订阅",
   "toAnotherApp": "迁移到其他应用",
-  "craftedBy": "用心制作",
+  "craftedBy": "Crafted by",
   "followOnX": "在 X 上关注",
   "checkMyWorks": "查看我的作品",
   "copyMyEmail": "复制邮箱地址",
@@ -159,5 +159,7 @@
   "syncLine12": "录音中…",
   "syncLine13": "收听中…",
   "cancel": "取消",
-  "terms": "服务条款"
+  "terms": "服务条款",
+  "podcastProxy": "Podcast Index 中转代理",
+  "podcastProxyDescription": "无法直连 Podcast Index 时，可开启中转访问。"
 }

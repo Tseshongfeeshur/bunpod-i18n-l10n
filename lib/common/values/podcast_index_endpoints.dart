@@ -4,6 +4,7 @@ import 'package:bunpod/bunpod.dart';
 import 'package:crypto/crypto.dart';
 
 abstract final class PodcastIndexEndpoints {
+  static const String proxyPrefix = 'https://temproxy.ryanyuan.top/';
   static const String _baseUrl = 'https://api.podcastindex.org/api/1.0';
 
   static Endpoint byFeedId(int id) {
@@ -27,8 +28,9 @@ abstract final class PodcastIndexEndpoints {
   }
 
   static Endpoint _endpoint(String path, Map<String, dynamic> query) {
+    final bool proxied = locator<PreferencesLocalData>().podcastProxyEnabled;
     return Endpoint(
-      url: '$_baseUrl$path',
+      url: '${proxied ? proxyPrefix : ''}$_baseUrl$path',
       query: query,
       headers: _authHeaders(),
     );
