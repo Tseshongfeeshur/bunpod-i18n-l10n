@@ -31,7 +31,7 @@ class OnboardingHeader extends StatelessWidget {
                   ),
                   6.gap,
                   Text(
-                    'Popular near you',
+                    context.l10n.popularNearYou,
                     style: tt.labelLarge?.copyWith(
                       color: cs.onSecondaryContainer,
                       fontWeight: .w600,
@@ -44,7 +44,7 @@ class OnboardingHeader extends StatelessWidget {
         ),
         16.gap,
         Text(
-          'Pick your shows.',
+          context.l10n.onboardingTitle,
           style: tt.headlineLarge?.copyWith(
             color: cs.onSurface,
             fontWeight: .w800,
@@ -53,8 +53,7 @@ class OnboardingHeader extends StatelessWidget {
         ),
         12.gap,
         Text(
-          'These are trending with listeners around you. Tap the ones '
-          'you like and we’ll shape your feed around them.',
+          context.l10n.onboardingBody,
           style: tt.bodyLarge?.copyWith(
             color: cs.onSurfaceVariant,
             height: 1.4,

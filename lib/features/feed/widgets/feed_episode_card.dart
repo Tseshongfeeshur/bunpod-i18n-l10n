@@ -1,5 +1,6 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:flutter/physics.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -203,7 +204,9 @@ class _EpisodeCardState extends State<_EpisodeCard>
     final Duration remaining = episode.remaining;
 
     return Text(
-      started ? '-${remaining.remainingLabel}' : remaining.remainingLabel,
+      started
+          ? '-${remaining.localizedLabel(context)}'
+          : remaining.localizedLabel(context),
       style: GoogleFonts.unbounded(
         color: fg,
         fontSize: 15,

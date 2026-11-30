@@ -151,7 +151,7 @@ class _ChannelView extends StatelessWidget {
       maxLines: 1,
     )..layout(maxWidth: maxW);
 
-    final TextStyle nameStyle = (tt.displaySmall ?? const TextStyle()).copyWith(
+    final TextStyle nameStyle = (tt.displaySmall ?? TextStyle()).copyWith(
       fontWeight: FontWeight.w800,
       height: 1.05,
     );
@@ -234,7 +234,7 @@ class _ChannelView extends StatelessWidget {
                     slivers: [
                       for (final (int i, FeedDateGroup group) in groups.indexed)
                         FeedDateGroupSliver(
-                          key: ValueKey<String>(group.label),
+                          key: ValueKey<String>(group.id),
                           group: group,
                           first: i == 0,
                           fromChannel: true,
@@ -277,7 +277,7 @@ class _EpisodesLoader extends StatelessWidget {
 /// everything else (cover, host, name, subscribe) parallaxes upward and fades as
 /// the user scrolls, while a compact channel name crossfades into the bar.
 class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
-  _ChannelHeaderDelegate({
+  const _ChannelHeaderDelegate({
     required this.title,
     required this.author,
     required this.image,
@@ -420,7 +420,7 @@ class _ChannelHeaderDelegate extends SliverPersistentHeaderDelegate {
         ),
         8.gap,
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24),
           child: Text(
             title,
             textAlign: TextAlign.center,
@@ -549,7 +549,9 @@ class _SubscribeButtonState extends State<_SubscribeButton> {
                   ),
                   10.gap,
                   Text(
-                    widget.subscribed == true ? 'Subscribed' : 'Subscribe',
+                    widget.subscribed == true
+                        ? context.l10n.subscribed
+                        : context.l10n.subscribe,
                     style: tt.titleMedium?.copyWith(
                       color: fg,
                       fontWeight: FontWeight.w700,

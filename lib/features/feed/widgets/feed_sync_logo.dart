@@ -21,23 +21,6 @@ class FeedSyncLogo extends StatefulWidget {
 }
 
 class _FeedSyncLogoState extends State<FeedSyncLogo> {
-  static const List<String> _lines = [
-    'Googling…',
-    'Fluttering…',
-    'Bunning…',
-    'Morphing…',
-    'Springing…',
-    'Squishing…',
-    'Wiggling…',
-    'Blooming…',
-    'Tuning in…',
-    'Mic check…',
-    'Rewinding…',
-    'Buffering…',
-    'Recording…',
-    'Listening…',
-  ];
-
   static final List<RoundedPolygon> _shapes = [
     MaterialShapes.bun,
     MaterialShapes.cookie4Sided,
@@ -47,7 +30,7 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
 
   Timer? _timer;
   int _hop = 0;
-  String _line = _lines.first;
+  int _line = 0;
   RoundedPolygon _from = MaterialShapes.bun;
   RoundedPolygon _to = MaterialShapes.bun;
 
@@ -79,7 +62,7 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
   }
 
   void _start() {
-    _line = _lines[math.Random().nextInt(_lines.length)];
+    _line = math.Random().nextInt(14);
     _hopTo(_shapes[(_hop + 1) % _shapes.length]);
 
     _timer = Timer.periodic(const Duration(milliseconds: 700), (_) {
@@ -162,7 +145,24 @@ class _FeedSyncLogoState extends State<FeedSyncLogo> {
                 );
               },
               child: Text(
-                widget.syncing ? _line : 'BunPod',
+                widget.syncing
+                    ? [
+                        context.l10n.syncLine0,
+                        context.l10n.syncLine1,
+                        context.l10n.syncLine2,
+                        context.l10n.syncLine3,
+                        context.l10n.syncLine4,
+                        context.l10n.syncLine5,
+                        context.l10n.syncLine6,
+                        context.l10n.syncLine7,
+                        context.l10n.syncLine8,
+                        context.l10n.syncLine9,
+                        context.l10n.syncLine10,
+                        context.l10n.syncLine11,
+                        context.l10n.syncLine12,
+                        context.l10n.syncLine13,
+                      ][_line]
+                    : 'BunPod',
                 key: ValueKey<bool>(widget.syncing),
                 maxLines: 1,
                 softWrap: false,

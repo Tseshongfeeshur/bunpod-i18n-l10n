@@ -1,5 +1,6 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
 
@@ -33,7 +34,7 @@ class DeveloperSignature extends StatelessWidget {
             mainAxisSize: .min,
             children: [
               Text(
-                'Crafted by',
+                context.l10n.craftedBy,
                 style: style,
               ),
               8.gap,

@@ -39,7 +39,7 @@ class WelcomePage extends StatelessWidget {
                       const WelcomeLogo(),
                       20.gap,
                       Text(
-                        'Podcasts, meet expression.',
+                        context.l10n.welcomeTitle,
                         style: text.headlineMedium?.copyWith(
                           color: cs.onSurface,
                           fontWeight: FontWeight.w700,
@@ -49,7 +49,7 @@ class WelcomePage extends StatelessWidget {
                       ),
                       12.gap,
                       Text(
-                        'Pick a few shows and press play.',
+                        context.l10n.welcomeSubtitle,
                         style: text.bodyLarge?.copyWith(
                           color: cs.onSurfaceVariant,
                         ),
@@ -59,7 +59,7 @@ class WelcomePage extends StatelessWidget {
                   32.gap,
                   const _Button(),
                   16.gap,
-                  _LegalNote(),
+                  const _LegalNote(),
                   const BottomPadding(),
                 ],
               ),
@@ -80,7 +80,7 @@ class _LegalNote extends StatelessWidget {
     final TextTheme text = Theme.of(context).textTheme;
 
     return LinkedText(
-      text: 'By continuing you agree to the <link>Terms</link> and <link>Privacy Policy</link>.',
+      text: context.l10n.welcomeLegal,
       style: text.bodySmall!.copyWith(
         color: cs.onSurfaceVariant,
       ),
@@ -88,7 +88,9 @@ class _LegalNote extends StatelessWidget {
       onTap: (label) {
         launchUrl(
           Uri.parse(
-            label == 'Terms' ? AppValues.termsUrl : AppValues.privacyUrl,
+            label == context.l10n.terms
+                ? AppValues.termsUrl
+                : AppValues.privacyUrl,
           ),
         );
       },
@@ -135,7 +137,7 @@ class _Button extends StatelessWidget {
       child: Row(
         mainAxisAlignment: .center,
         children: <Widget>[
-          const Text('Start listening'),
+          Text(context.l10n.startListening),
           8.gap,
           const Icon(
             Icons.arrow_forward_rounded,

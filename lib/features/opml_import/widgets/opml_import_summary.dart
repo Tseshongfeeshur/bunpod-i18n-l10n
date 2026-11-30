@@ -13,23 +13,19 @@ class OpmlImportSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final int added = result.subscribed.length;
     final int open = result.suggestions.length;
-    final String unsure = open == 1
-        ? 'Not sure about 1 show, help us out below.'
-        : 'Not sure about $open shows, help us out below.';
+    final String unsure = context.l10n.unsureShows(open);
 
     final String title;
     final String message;
     if (added > 0) {
-      title = added == 1 ? '1 show moved in' : '$added shows moved in';
-      message = open > 0 ? unsure : 'They’re in your feed now.';
+      title = context.l10n.showsMovedIn(added);
+      message = open > 0 ? unsure : context.l10n.showsInFeed;
     } else if (open > 0) {
-      title = 'Almost there';
+      title = context.l10n.almostThere;
       message = unsure;
     } else {
-      title = 'Hmm, nothing came along';
-      message =
-          'We couldn’t find any of these shows. They might be private, '
-          'paid, or gone for good.';
+      title = context.l10n.nothingImported;
+      message = context.l10n.noImportedShowsBody;
     }
 
     return Column(

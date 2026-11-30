@@ -30,7 +30,7 @@ class FeedEpisodeList extends StatelessWidget {
         else ...[
           for (final (int i, FeedDateGroup group) in feed.groups.indexed)
             FeedDateGroupSliver(
-              key: ValueKey<String>(group.label),
+              key: ValueKey<String>(group.id),
               group: group,
               arrivals: feed.arrivals,
               first: i == 0,

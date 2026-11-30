@@ -50,12 +50,12 @@ class OpmlImportEntryCard extends StatelessWidget {
                   mainAxisSize: .min,
                   children: [
                     Text(
-                      'Switching from another app?',
+                      context.l10n.importEntryTitle,
                       style: tt.titleSmall?.copyWith(fontWeight: .w600),
                     ),
                     2.gap,
                     Text(
-                      'Bring all your shows over at once',
+                      context.l10n.importEntrySubtitle,
                       style: tt.bodyMedium?.copyWith(
                         color: cs.onSurfaceVariant,
                       ),

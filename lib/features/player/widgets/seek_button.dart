@@ -1,3 +1,4 @@
+import 'package:bunpod/common/l10n/localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:motor/motor.dart';
 
@@ -36,53 +37,57 @@ class _SeekButtonState extends State<SeekButton> {
   Widget build(BuildContext context) {
     final bool reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final double roundRadius = constraints.biggest.shortestSide / 2;
-        return SingleMotionBuilder(
-          motion: const MaterialSpringMotion.expressiveSpatialFast(),
-          value: _down && !reduce ? 1.0 : 0.0,
-          builder: (context, t, child) {
-            final double radius =
-                roundRadius + (12 - roundRadius) * t.clamp(0.0, 1.0);
+    return Semantics(
+      button: true,
+      label: widget.forward ? context.l10n.fastForward : context.l10n.rewind,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final double roundRadius = constraints.biggest.shortestSide / 2;
+          return SingleMotionBuilder(
+            motion: const MaterialSpringMotion.expressiveSpatialFast(),
+            value: _down && !reduce ? 1.0 : 0.0,
+            builder: (context, t, child) {
+              final double radius =
+                  roundRadius + (12 - roundRadius) * t.clamp(0.0, 1.0);
 
-            return ClipPath(
-              clipper: ShapeBorderClipper(
-                shape: RoundedSuperellipseBorder(
-                  borderRadius: .circular(radius),
+              return ClipPath(
+                clipper: ShapeBorderClipper(
+                  shape: RoundedSuperellipseBorder(
+                    borderRadius: .circular(radius),
+                  ),
                 ),
-              ),
-              child: child,
-            );
-          },
-          child: Material(
-            color: widget.color,
-            child: InkWell(
-              onTap: widget.onTap,
-              onTapDown: (_) {
-                _setDown(true);
-              },
-              onTapUp: (_) {
-                _setDown(false);
-              },
-              onTapCancel: () {
-                _setDown(false);
-              },
-              child: SizedBox.expand(
-                child: Center(
-                  child: Icon(
-                    widget.forward
-                        ? Icons.forward_10_rounded
-                        : Icons.replay_10_rounded,
-                    color: widget.iconColor,
-                    size: 28,
+                child: child,
+              );
+            },
+            child: Material(
+              color: widget.color,
+              child: InkWell(
+                onTap: widget.onTap,
+                onTapDown: (_) {
+                  _setDown(true);
+                },
+                onTapUp: (_) {
+                  _setDown(false);
+                },
+                onTapCancel: () {
+                  _setDown(false);
+                },
+                child: SizedBox.expand(
+                  child: Center(
+                    child: Icon(
+                      widget.forward
+                          ? Icons.forward_10_rounded
+                          : Icons.replay_10_rounded,
+                      color: widget.iconColor,
+                      size: 28,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

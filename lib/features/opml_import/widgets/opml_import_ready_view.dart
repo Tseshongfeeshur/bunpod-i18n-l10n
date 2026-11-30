@@ -62,7 +62,7 @@ class OpmlImportReadyView extends StatelessWidget {
               BottomPadding.of(context),
             ),
             child: ExpressiveActionButton(
-              label: nothing ? 'Try another file' : 'Done',
+              label: nothing ? context.l10n.tryAnotherFile : context.l10n.done,
               icon: nothing ? Icons.upload_file_rounded : null,
               onTap: nothing ? onPick : Navigator.of(context).pop,
               background: cs.tertiary,

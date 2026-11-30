@@ -47,7 +47,9 @@ class _OpmlSuggestionDeckState extends State<OpmlSuggestionDeck> {
 
     showExpressiveSnack(
       context: context,
-      message: 'Couldn’t follow ${option.title}. Try again.',
+      message: context.l10n.followFailed(
+        option.title ?? context.l10n.untitledShow,
+      ),
       icon: Icons.error_outline_rounded,
     );
   }
@@ -74,7 +76,7 @@ class _OpmlSuggestionDeckState extends State<OpmlSuggestionDeck> {
                 children: [
                   Expanded(
                     child: Text(
-                      'Help us out',
+                      context.l10n.helpMatchShows,
                       style: GoogleFonts.unbounded(
                         textStyle: tt.labelLarge,
                         fontWeight: .w600,
@@ -85,8 +87,11 @@ class _OpmlSuggestionDeckState extends State<OpmlSuggestionDeck> {
                   ),
                   Text(
                     done
-                        ? 'Done'
-                        : '${deck.index + 1} of ${suggestions.length}',
+                        ? context.l10n.done
+                        : context.l10n.matchingProgress(
+                            deck.index + 1,
+                            suggestions.length,
+                          ),
                     style: tt.labelLarge?.copyWith(
                       color: cs.onSurfaceVariant,
                       fontFeatures: const [
@@ -100,7 +105,7 @@ class _OpmlSuggestionDeckState extends State<OpmlSuggestionDeck> {
             12.gap,
             if (suggestions.length <= 12) ...[
               Padding(
-                padding: const .symmetric(horizontal: 8),
+                padding: .symmetric(horizontal: 8),
                 child: Row(
                   children: [
                     for (int i = 0; i < suggestions.length; i++) ...[
@@ -281,7 +286,7 @@ class _Sorted extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Text(
-                    'All sorted',
+                    context.l10n.allSorted,
                     style: tt.titleMedium?.copyWith(
                       color: cs.onPrimaryContainer,
                       fontWeight: .w700,
@@ -289,11 +294,7 @@ class _Sorted extends StatelessWidget {
                   ),
                   2.gap,
                   Text(
-                    switch (followed) {
-                      0 => 'Thanks for helping out.',
-                      1 => '1 more show moved in.',
-                      _ => '$followed more shows moved in.',
-                    },
+                    context.l10n.moreShowsMovedIn(followed),
                     style: tt.bodyMedium?.copyWith(
                       color: cs.onPrimaryContainer,
                     ),

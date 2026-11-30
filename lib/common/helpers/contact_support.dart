@@ -11,7 +11,7 @@ abstract final class ContactSupport {
           recipients: [
             AppValues.supportEmail,
           ],
-          subject: 'Something feels off in BunPod',
+          subject: context.l10n.supportSubject,
         ),
       );
     } on FlutterEmailSenderNotAvailableException {
@@ -19,7 +19,7 @@ abstract final class ContactSupport {
 
       showExpressiveSnack(
         context: context,
-        message: 'No mail app. Write to ${AppValues.supportEmail}',
+        message: context.l10n.noMailApp(AppValues.supportEmail),
         icon: Icons.mail_outline_rounded,
       );
     }

@@ -33,9 +33,9 @@ class PlayerHandler extends BaseAudioHandler with SeekHandler {
 
     return AudioService.init(
       builder: PlayerHandler.new,
-      config: const AudioServiceConfig(
+      config: AudioServiceConfig(
         androidNotificationChannelId: 'app.bunpod.playback',
-        androidNotificationChannelName: 'Playback',
+        androidNotificationChannelName: AppLocalization.current.playback,
         androidNotificationOngoing: true,
         rewindInterval: Duration(seconds: 10),
         fastForwardInterval: Duration(seconds: 10),

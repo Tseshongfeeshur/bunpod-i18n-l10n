@@ -44,14 +44,16 @@ class OpmlSuggestionCard extends StatelessWidget {
                 crossAxisAlignment: .start,
                 children: [
                   Text(
-                    'Which one is',
+                    context.l10n.whichShow,
                     style: tt.bodyMedium?.copyWith(
                       color: cs.onSurfaceVariant,
                     ),
                   ),
                   2.gap,
                   Text(
-                    '“${suggestion.feed.title ?? 'this show'}”?',
+                    context.l10n.quotedShow(
+                      suggestion.feed.title ?? context.l10n.thisShow,
+                    ),
                     maxLines: 2,
                     overflow: .ellipsis,
                     style: GoogleFonts.unbounded(
@@ -83,7 +85,7 @@ class OpmlSuggestionCard extends StatelessWidget {
               style: TextButton.styleFrom(
                 minimumSize: const .fromHeight(48),
               ),
-              child: const Text('None of these'),
+              child: Text(context.l10n.noneOfThese),
             ),
           ],
         ),
@@ -130,7 +132,10 @@ class _OptionRow extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: 'Follow ${channel.title} by ${channel.author}',
+      label: context.l10n.followShowByAuthor(
+        channel.title ?? '',
+        channel.author ?? '',
+      ),
       excludeSemantics: true,
       child: AnimatedOpacity(
         opacity: dimmed ? 0.38 : 1,

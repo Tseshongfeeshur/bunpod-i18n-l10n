@@ -123,61 +123,12 @@ class Episode {
   double get progress =>
       total.inSeconds == 0 ? 0 : listened.inSeconds / total.inSeconds;
 
-  String get bucket {
-    final DateTime date = publishedAt ?? DateTime.now();
-    final DateTime now = DateTime.now();
-    final int daysAgo = DateTime(
-      now.year,
-      now.month,
-      now.day,
-    ).difference(DateTime(date.year, date.month, date.day)).inDays;
+  String get bucket => LocalizedFormat.bucket(publishedAt);
 
-    if (daysAgo <= 0) return 'Today';
-    if (daysAgo == 1) return 'Yesterday';
-
-    final String month = _fullMonths[date.month - 1];
-
-    return date.year == now.year ? month : '$month ${date.year}';
-  }
-
-  String get date {
-    final DateTime date = publishedAt ?? DateTime.now();
-    final String short = '${_months[date.month - 1]} ${date.day}';
-
-    return date.year == DateTime.now().year ? short : '$short, ${date.year}';
-  }
+  String localizedDate(BuildContext context) =>
+      LocalizedFormat.date(publishedAt, context.l10n);
 
   ColorScheme scheme(BuildContext context) {
     return Channel.schemeOf(context, id: channelId, image: cover);
   }
 }
-
-const List<String> _fullMonths = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-const List<String> _months = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];

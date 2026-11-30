@@ -9,6 +9,10 @@ class LaunchFailureApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      locale: AppLocalization.localeFor(AppLocalization.language),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalization.delegates,
+      localeListResolutionCallback: AppLocalization.resolve,
       debugShowCheckedModeBanner: false,
       theme: MaterialThemes.light,
       home: const _View(),
@@ -50,14 +54,13 @@ class _View extends StatelessWidget {
             ),
             24.gap,
             Text(
-              'BunPod couldn\'t start.',
+              context.l10n.launchFailedTitle,
               textAlign: .center,
               style: tt.titleLarge?.copyWith(fontWeight: .w600),
             ),
             12.gap,
             Text(
-              'Close it from the app switcher and open it again. We\'ve '
-              'been alerted and are fixing it.',
+              context.l10n.launchFailedBody,
               textAlign: .center,
               style: tt.bodyLarge?.copyWith(
                 color: cs.onSurfaceVariant,

@@ -1,5 +1,6 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:expressive_shapes/expressive_shapes.dart';
 
 /// Shown when this build is below the minimum the store allows.
@@ -39,8 +40,8 @@ class ForceUpdatePage extends StatelessWidget {
       eyebrow: latestVersion == null
           ? null
           : _VersionChip(version: latestVersion!),
-      title: 'A newer BunPod is waiting',
-      body: 'Everything you saved is already on the other side.',
+      title: context.l10n.forceUpdateTitle,
+      body: context.l10n.forceUpdateBody,
       titleStyle: text.headlineMedium?.copyWith(
         color: cs.onSurface,
         fontWeight: FontWeight.w700,
@@ -53,7 +54,7 @@ class ForceUpdatePage extends StatelessWidget {
       ),
       actions: <Widget>[
         ExpressiveActionButton(
-          label: 'Update now',
+          label: context.l10n.updateNow,
           icon: Icons.arrow_outward_rounded,
           background: cs.primary,
           foreground: cs.onPrimary,
@@ -96,7 +97,7 @@ class _VersionChip extends StatelessWidget {
             ),
             const SizedBox(width: 7),
             Text(
-              'Version $version',
+              context.l10n.versionLabel(version),
               style: text.labelLarge?.copyWith(
                 color: cs.onSurfaceVariant,
                 fontWeight: FontWeight.w700,

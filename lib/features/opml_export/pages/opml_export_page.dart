@@ -94,15 +94,13 @@ class _NoSubscriptions extends StatelessWidget {
         children: [
           const OpmlShapeStack(),
           32.gap,
-          const OpmlImportHero(
-            title: 'Nothing to take yet',
-            message:
-                'Your bag is empty. Follow a few shows and they’ll be ready '
-                'to go wherever you do.',
+          OpmlImportHero(
+            title: context.l10n.nothingToExport,
+            message: context.l10n.emptyExportBody,
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Find shows',
+            label: context.l10n.findShows,
             icon: Icons.add_rounded,
             onTap: () {
               Navigator.of(context).pushReplacement(

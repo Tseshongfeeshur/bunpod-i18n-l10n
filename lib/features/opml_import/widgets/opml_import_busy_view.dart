@@ -20,7 +20,7 @@ class OpmlImportBusyView extends StatelessWidget {
           ),
           24.gap,
           Text(
-            'Bringing your shows over…',
+            context.l10n.importingShows,
             style: tt.bodyLarge?.copyWith(
               color: cs.onSurfaceVariant,
             ),

@@ -32,7 +32,7 @@ class FeedAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           8.gap,
           Tooltip(
-            message: 'Explore',
+            message: context.l10n.explore,
             child: Material(
               color: cs.secondaryContainer,
               shape: MaterialShapeBorder(
@@ -57,7 +57,7 @@ class FeedAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           const SizedBox(width: 8),
           Tooltip(
-            message: 'Menu',
+            message: context.l10n.menu,
             child: Material(
               color: cs.surfaceContainerHigh,
               shape: MaterialShapeBorder(

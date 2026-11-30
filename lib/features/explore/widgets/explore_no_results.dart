@@ -16,7 +16,7 @@ class ExploreNoResults extends StatelessWidget {
           Icon(Icons.search_off_rounded, size: 40, color: cs.outline),
           12.gap,
           Text(
-            'No shows match that.',
+            context.l10n.noSearchResults,
             style: tt.bodyLarge?.copyWith(color: cs.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),

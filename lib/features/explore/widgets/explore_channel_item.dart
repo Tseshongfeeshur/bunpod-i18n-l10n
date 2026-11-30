@@ -1,5 +1,6 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:motor/motor.dart';
@@ -19,7 +20,10 @@ class ExploreChannelItem extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '${channel.title} by ${channel.author}',
+      label: context.l10n.showByAuthor(
+        channel.title ?? '',
+        channel.author ?? '',
+      ),
       child: GestureDetector(
         behavior: .opaque,
         onTap: () {

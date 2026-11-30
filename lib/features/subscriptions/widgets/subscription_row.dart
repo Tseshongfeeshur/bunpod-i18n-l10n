@@ -55,8 +55,8 @@ class _SubscriptionRowState extends State<SubscriptionRow> {
     showExpressiveSnack(
       context: context,
       message: subscribed
-          ? 'Resubscribed to ${widget.channel.title}'
-          : 'Unsubscribed from ${widget.channel.title}',
+          ? context.l10n.resubscribed(widget.channel.title ?? '')
+          : context.l10n.unsubscribed(widget.channel.title ?? ''),
       icon: subscribed ? Icons.add_rounded : Icons.close_rounded,
     );
     locator<SubscriptionsCubit>().load();

@@ -116,7 +116,7 @@ class _UpdateAvailableNoticeState extends State<UpdateAvailableNotice> {
                       // an offer, so it should sound like one.
                       Expanded(
                         child: Text(
-                          'BunPod just got better',
+                          context.l10n.updateAvailable,
                           style: text.titleSmall?.copyWith(
                             color: cs.onInverseSurface,
                             fontWeight: FontWeight.w700,
@@ -133,7 +133,7 @@ class _UpdateAvailableNoticeState extends State<UpdateAvailableNotice> {
                           // light and dark.
                           backgroundColor: cs.primaryContainer,
                           foregroundColor: cs.onPrimaryContainer,
-                          shape: const StadiumBorder(),
+                          shape: StadiumBorder(),
                           // Default `padded` pads the button's layout box out
                           // to a 48dp tap target without painting it, which
                           // shows up as more gap above and below the button
@@ -145,7 +145,7 @@ class _UpdateAvailableNoticeState extends State<UpdateAvailableNotice> {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        child: const Text('Update'),
+                        child: Text(context.l10n.update),
                       ),
                     ],
                   ),

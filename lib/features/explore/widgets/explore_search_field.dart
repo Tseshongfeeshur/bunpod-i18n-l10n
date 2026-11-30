@@ -52,7 +52,7 @@ class ExploreSearchField extends StatelessWidget {
                 decoration: InputDecoration(
                   isCollapsed: true,
                   border: .none,
-                  hintText: 'Search shows and hosts',
+                  hintText: context.l10n.searchHint,
                   hintStyle: tt.bodyLarge?.copyWith(
                     color: cs.onSurfaceVariant,
                     height: 1,
@@ -106,7 +106,7 @@ class _ClearButton extends StatelessWidget {
       },
       child: IconButton(
         onPressed: onPressed,
-        tooltip: 'Clear',
+        tooltip: context.l10n.clear,
         icon: Icon(
           Icons.close_rounded,
           color: Theme.of(context).colorScheme.onSurfaceVariant,

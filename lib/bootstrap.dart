@@ -13,6 +13,10 @@ abstract final class Bootstrap {
     final WidgetsBinding binding = WidgetsFlutterBinding.ensureInitialized();
     FlutterNativeSplash.preserve(widgetsBinding: binding);
 
+    await LocalizedFormat.initialize();
+    final preferences = await AppLocalization.initialize();
+    locator.registerSingleton<LocaleCubit>(LocaleCubit(preferences));
+
     try {
       await _init();
     } catch (error, stackTrace) {

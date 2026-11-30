@@ -252,7 +252,11 @@ class _TimeLeft extends StatelessWidget {
     final TextTheme tt = Theme.of(context).textTheme;
 
     return Text(
-      episode.played ? 'Played' : '${episode.remaining.remainingLabel} left',
+      episode.played
+          ? context.l10n.played
+          : context.l10n.remainingTime(
+              episode.remaining.localizedLabel(context),
+            ),
       style: tt.labelMedium?.copyWith(
         color: scheme.onPrimary.withValues(alpha: 0.8),
         fontWeight: FontWeight.w600,
@@ -330,7 +334,7 @@ class _PlayButton extends StatelessWidget {
                     ),
                     AnimatedOpacity(
                       opacity: loading ? 0 : 1,
-                      duration: const Duration(milliseconds: 200),
+                      duration: Duration(milliseconds: 200),
                       child: Icon(
                         playing
                             ? Icons.pause_rounded

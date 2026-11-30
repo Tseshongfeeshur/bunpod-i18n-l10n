@@ -10,8 +10,8 @@ class MenuPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _AppBar(),
-      body: _Body(),
+      appBar: const _AppBar(),
+      body: const _Body(),
     );
   }
 }
@@ -36,7 +36,7 @@ class _BodyState extends State<_Body> {
       children: [
         16.gap,
         MenuSection(
-          label: 'Library',
+          label: context.l10n.library,
           children: [
             // MenuTile(
             //   icon: Icons.download_outlined,
@@ -60,7 +60,7 @@ class _BodyState extends State<_Body> {
             // ),
             MenuTile(
               icon: Icons.podcasts_outlined,
-              title: 'Subscriptions',
+              title: context.l10n.subscriptions,
               onTap: () {
                 Navigator.of(context).push(SubscriptionsPage.route());
               },
@@ -69,18 +69,23 @@ class _BodyState extends State<_Body> {
         ),
         32.gap,
         MenuSection(
-          label: 'Switching apps?',
+          label: context.l10n.switchingApps,
           children: [
             const MenuMoveShows(),
           ],
         ),
         32.gap,
         MenuSection(
-          label: 'Preferences',
+          label: context.l10n.preferences,
           children: [
             MenuTile(
+              icon: Icons.language_rounded,
+              title: context.l10n.language,
+              trailing: LanguageSelector(cubit: locator<LocaleCubit>()),
+            ),
+            MenuTile(
               icon: Icons.brightness_6_outlined,
-              title: 'Theme',
+              title: context.l10n.theme,
               trailing: BlocBuilder<ThemeModeCubit, ThemeMode>(
                 bloc: locator<ThemeModeCubit>(),
                 builder: (context, themeMode) {
@@ -90,21 +95,21 @@ class _BodyState extends State<_Body> {
                       visualDensity: .compact,
                       tapTargetSize: .shrinkWrap,
                     ),
-                    segments: const [
+                    segments: [
                       ButtonSegment(
                         value: .system,
                         icon: Icon(Icons.brightness_auto_rounded),
-                        tooltip: 'System',
+                        tooltip: context.l10n.system,
                       ),
                       ButtonSegment(
                         value: .light,
                         icon: Icon(Icons.light_mode_rounded),
-                        tooltip: 'Light',
+                        tooltip: context.l10n.light,
                       ),
                       ButtonSegment(
                         value: .dark,
                         icon: Icon(Icons.dark_mode_rounded),
-                        tooltip: 'Dark',
+                        tooltip: context.l10n.dark,
                       ),
                     ],
                     selected: {themeMode},
@@ -153,7 +158,7 @@ class _BodyState extends State<_Body> {
         ),
         32.gap,
         MenuSection(
-          label: 'Support',
+          label: context.l10n.support,
           children: [
             // MenuTile(
             //   icon: Icons.workspace_premium_outlined,
@@ -166,30 +171,38 @@ class _BodyState extends State<_Body> {
             // ),
             MenuTile(
               icon: Icons.lightbulb_outlined,
-              title: 'Suggest a feature',
-              onTap: () => UserOrient.openBoard(context),
+              title: context.l10n.suggestFeature,
+              onTap: () {
+                UserOrient.configure(
+                  apiKey: AppConfig.userOrientApiKey,
+                  language: context.l10n.localeName.startsWith('zh')
+                      ? Language.zh
+                      : Language.en,
+                );
+                UserOrient.openBoard(context);
+              },
             ),
             MenuTile(
               icon: Icons.alternate_email_outlined,
-              title: 'Report an issue',
+              title: context.l10n.reportIssue,
               onTap: () => ContactSupport.open(context),
             ),
           ],
         ),
         32.gap,
         MenuSection(
-          label: 'Legal',
+          label: context.l10n.legal,
           children: [
             MenuTile(
               icon: Icons.description_outlined,
-              title: 'Terms of Service',
+              title: context.l10n.termsOfService,
               onTap: () {
                 launchUrl(Uri.parse(AppValues.termsUrl));
               },
             ),
             MenuTile(
               icon: Icons.privacy_tip_outlined,
-              title: 'Privacy Policy',
+              title: context.l10n.privacyPolicy,
               onTap: () {
                 launchUrl(Uri.parse(AppValues.privacyUrl));
               },

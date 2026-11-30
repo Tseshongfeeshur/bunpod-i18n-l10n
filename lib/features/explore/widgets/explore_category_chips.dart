@@ -23,13 +23,34 @@ class ExploreCategoryChips extends StatelessWidget {
         padding: const .symmetric(horizontal: 16),
         children: [
           _Chip(
-            label: 'All',
+            label: context.l10n.all,
             selected: selected == null,
             onTap: () => onSelected(null),
           ),
           for (final Category category in categories)
             _Chip(
-              label: category.name ?? '',
+              label: switch (category.id) {
+                1303 => context.l10n.categoryComedy,
+                1489 => context.l10n.categoryNews,
+                1488 => context.l10n.categoryTrueCrime,
+                1545 => context.l10n.categorySports,
+                1321 => context.l10n.categoryBusiness,
+                1324 => context.l10n.categorySocietyCulture,
+                1318 => context.l10n.categoryTechnology,
+                1533 => context.l10n.categoryScience,
+                1512 => context.l10n.categoryHealthFitness,
+                1487 => context.l10n.categoryHistory,
+                1304 => context.l10n.categoryEducation,
+                1309 => context.l10n.categoryTvFilm,
+                1310 => context.l10n.categoryMusic,
+                1301 => context.l10n.categoryArts,
+                1483 => context.l10n.categoryFiction,
+                1502 => context.l10n.categoryLeisure,
+                1314 => context.l10n.categoryReligion,
+                1305 => context.l10n.categoryKidsFamily,
+                1511 => context.l10n.categoryGovernment,
+                _ => category.name ?? '',
+              },
               selected: category.id == selected?.id,
               onTap: () => onSelected(category),
             ),
@@ -72,7 +93,7 @@ class _Chip extends StatelessWidget {
             child: InkWell(
               onTap: onTap,
               child: Padding(
-                padding: const .symmetric(horizontal: 16),
+                padding: .symmetric(horizontal: 16),
                 child: Center(
                   child: Text(
                     label,

@@ -69,7 +69,7 @@ class _ExplorePageState extends State<ExplorePage> {
     return Scaffold(
       appBar: AppBar(
         leading: const StyledBackButton(),
-        title: const Text('Explore'),
+        title: Text(context.l10n.explore),
       ),
       body: Column(
         children: [

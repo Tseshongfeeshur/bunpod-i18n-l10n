@@ -1,0 +1,783 @@
+{
+  "@@locale": "en",
+  "library": "Library",
+  "@library": {
+    "description": "library"
+  },
+  "subscriptions": "Subscriptions",
+  "@subscriptions": {
+    "description": "subscriptions"
+  },
+  "switchingApps": "Switching apps?",
+  "@switchingApps": {
+    "description": "switchingApps"
+  },
+  "preferences": "Preferences",
+  "@preferences": {
+    "description": "preferences"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "theme"
+  },
+  "system": "System",
+  "@system": {
+    "description": "system"
+  },
+  "light": "Light",
+  "@light": {
+    "description": "light"
+  },
+  "dark": "Dark",
+  "@dark": {
+    "description": "dark"
+  },
+  "support": "Support",
+  "@support": {
+    "description": "support"
+  },
+  "suggestFeature": "Suggest a feature",
+  "@suggestFeature": {
+    "description": "suggestFeature"
+  },
+  "reportIssue": "Report an issue",
+  "@reportIssue": {
+    "description": "reportIssue"
+  },
+  "legal": "Legal",
+  "@legal": {
+    "description": "legal"
+  },
+  "termsOfService": "Terms of Service",
+  "@termsOfService": {
+    "description": "termsOfService"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "privacyPolicy"
+  },
+  "moveIn": "Move in",
+  "@moveIn": {
+    "description": "moveIn"
+  },
+  "fromAnotherApp": "From another app",
+  "@fromAnotherApp": {
+    "description": "fromAnotherApp"
+  },
+  "moveOut": "Move out",
+  "@moveOut": {
+    "description": "moveOut"
+  },
+  "toAnotherApp": "To another app",
+  "@toAnotherApp": {
+    "description": "toAnotherApp"
+  },
+  "craftedBy": "Crafted by",
+  "@craftedBy": {
+    "description": "craftedBy"
+  },
+  "followOnX": "Follow on X",
+  "@followOnX": {
+    "description": "followOnX"
+  },
+  "checkMyWorks": "Check my works",
+  "@checkMyWorks": {
+    "description": "checkMyWorks"
+  },
+  "copyMyEmail": "Copy my email",
+  "@copyMyEmail": {
+    "description": "copyMyEmail"
+  },
+  "welcomeTitle": "Podcasts, meet expression.",
+  "@welcomeTitle": {
+    "description": "welcomeTitle"
+  },
+  "welcomeSubtitle": "Pick a few shows and press play.",
+  "@welcomeSubtitle": {
+    "description": "welcomeSubtitle"
+  },
+  "startListening": "Start listening",
+  "@startListening": {
+    "description": "startListening"
+  },
+  "moveToBunpod": "Move to BunPod",
+  "@moveToBunpod": {
+    "description": "moveToBunpod"
+  },
+  "whatFile": "Wait, what file?",
+  "@whatFile": {
+    "description": "whatFile"
+  },
+  "chooseOpmlFile": "Choose OPML file",
+  "@chooseOpmlFile": {
+    "description": "chooseOpmlFile"
+  },
+  "almostThere": "Almost there",
+  "@almostThere": {
+    "description": "almostThere"
+  },
+  "nothingImported": "Hmm, nothing came along",
+  "@nothingImported": {
+    "description": "nothingImported"
+  },
+  "showsInFeed": "They’re in your feed now.",
+  "@showsInFeed": {
+    "description": "showsInFeed"
+  },
+  "tryAnotherFile": "Try another file",
+  "@tryAnotherFile": {
+    "description": "tryAnotherFile"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "done"
+  },
+  "helpMatchShows": "Help us out",
+  "@helpMatchShows": {
+    "description": "helpMatchShows"
+  },
+  "allSorted": "All sorted",
+  "@allSorted": {
+    "description": "allSorted"
+  },
+  "thanksForHelping": "Thanks for helping out.",
+  "@thanksForHelping": {
+    "description": "thanksForHelping"
+  },
+  "operationFailed": "That didn’t work",
+  "@operationFailed": {
+    "description": "operationFailed"
+  },
+  "chooseFile": "Choose file",
+  "@chooseFile": {
+    "description": "chooseFile"
+  },
+  "whichShow": "Which one is",
+  "@whichShow": {
+    "description": "whichShow"
+  },
+  "thisShow": "this show",
+  "@thisShow": {
+    "description": "thisShow"
+  },
+  "noneOfThese": "None of these",
+  "@noneOfThese": {
+    "description": "noneOfThese"
+  },
+  "missingShowReason": "Usually private, paid, or ended",
+  "@missingShowReason": {
+    "description": "missingShowReason"
+  },
+  "untitledShow": "Untitled show",
+  "@untitledShow": {
+    "description": "untitledShow"
+  },
+  "importingShows": "Bringing your shows over…",
+  "@importingShows": {
+    "description": "importingShows"
+  },
+  "importEntryTitle": "Switching from another app?",
+  "@importEntryTitle": {
+    "description": "importEntryTitle"
+  },
+  "importEntrySubtitle": "Bring all your shows over at once",
+  "@importEntrySubtitle": {
+    "description": "importEntrySubtitle"
+  },
+  "pickShows": "Pick some shows",
+  "@pickShows": {
+    "description": "pickShows"
+  },
+  "explore": "Explore",
+  "@explore": {
+    "description": "explore"
+  },
+  "menu": "Menu",
+  "@menu": {
+    "description": "menu"
+  },
+  "all": "All",
+  "@all": {
+    "description": "all"
+  },
+  "maintenanceTitle": "BunPod is taking a short break",
+  "@maintenanceTitle": {
+    "description": "maintenanceTitle"
+  },
+  "maintenanceBody": "Back before your next episode ends.",
+  "@maintenanceBody": {
+    "description": "maintenanceBody"
+  },
+  "checking": "Checking",
+  "@checking": {
+    "description": "checking"
+  },
+  "tryAgain": "Try again",
+  "@tryAgain": {
+    "description": "tryAgain"
+  },
+  "maintenance": "Maintenance",
+  "@maintenance": {
+    "description": "maintenance"
+  },
+  "forceUpdateTitle": "A newer BunPod is waiting",
+  "@forceUpdateTitle": {
+    "description": "forceUpdateTitle"
+  },
+  "forceUpdateBody": "Everything you saved is already on the other side.",
+  "@forceUpdateBody": {
+    "description": "forceUpdateBody"
+  },
+  "updateNow": "Update now",
+  "@updateNow": {
+    "description": "updateNow"
+  },
+  "updateAvailable": "BunPod just got better",
+  "@updateAvailable": {
+    "description": "updateAvailable"
+  },
+  "update": "Update",
+  "@update": {
+    "description": "update"
+  },
+  "searchHint": "Search shows and hosts",
+  "@searchHint": {
+    "description": "searchHint"
+  },
+  "clear": "Clear",
+  "@clear": {
+    "description": "clear"
+  },
+  "noSearchResults": "No shows match that.",
+  "@noSearchResults": {
+    "description": "noSearchResults"
+  },
+  "noSubscriptions": "No subscriptions yet",
+  "@noSubscriptions": {
+    "description": "noSubscriptions"
+  },
+  "unsubscribe": "Unsubscribe",
+  "@unsubscribe": {
+    "description": "unsubscribe"
+  },
+  "subscribe": "Subscribe",
+  "@subscribe": {
+    "description": "subscribe"
+  },
+  "subscribed": "Subscribed",
+  "@subscribed": {
+    "description": "subscribed"
+  },
+  "nothingToExport": "Nothing to take yet",
+  "@nothingToExport": {
+    "description": "nothingToExport"
+  },
+  "findShows": "Find shows",
+  "@findShows": {
+    "description": "findShows"
+  },
+  "exportTitle": "Your shows are yours",
+  "@exportTitle": {
+    "description": "exportTitle"
+  },
+  "exportBody": "They’ll fit right into any podcast app. No hard feelings.",
+  "@exportBody": {
+    "description": "exportBody"
+  },
+  "saveOpmlFile": "Save OPML file",
+  "@saveOpmlFile": {
+    "description": "saveOpmlFile"
+  },
+  "exportFailedBody": "The file couldn’t be saved. Trying again is totally fine.",
+  "@exportFailedBody": {
+    "description": "exportFailedBody"
+  },
+  "exportReadyTitle": "Packed and ready",
+  "@exportReadyTitle": {
+    "description": "exportReadyTitle"
+  },
+  "whatsNew": "What's new",
+  "@whatsNew": {
+    "description": "whatsNew"
+  },
+  "gotIt": "Nice, got it",
+  "@gotIt": {
+    "description": "gotIt"
+  },
+  "popularNearYou": "Popular near you",
+  "@popularNearYou": {
+    "description": "popularNearYou"
+  },
+  "onboardingTitle": "Pick your shows.",
+  "@onboardingTitle": {
+    "description": "onboardingTitle"
+  },
+  "pickToContinue": "Pick a show to continue",
+  "@pickToContinue": {
+    "description": "pickToContinue"
+  },
+  "comingSoon": "Coming soon — stay tuned!",
+  "@comingSoon": {
+    "description": "comingSoon"
+  },
+  "supportSubject": "Something feels off in BunPod",
+  "@supportSubject": {
+    "description": "supportSubject"
+  },
+  "errorSemantics": "Something went wrong. Restarting the app should fix it.",
+  "@errorSemantics": {
+    "description": "errorSemantics"
+  },
+  "errorTitle": "Something went wrong",
+  "@errorTitle": {
+    "description": "errorTitle"
+  },
+  "errorBody": "Restarting the app should fix it.",
+  "@errorBody": {
+    "description": "errorBody"
+  },
+  "readMore": "Read more",
+  "@readMore": {
+    "description": "readMore"
+  },
+  "played": "Played",
+  "@played": {
+    "description": "played"
+  },
+  "launchFailedTitle": "BunPod couldn't start.",
+  "@launchFailedTitle": {
+    "description": "launchFailedTitle"
+  },
+  "categoryComedy": "Comedy",
+  "@categoryComedy": {
+    "description": "categoryComedy"
+  },
+  "categoryNews": "News",
+  "@categoryNews": {
+    "description": "categoryNews"
+  },
+  "categoryTrueCrime": "True Crime",
+  "@categoryTrueCrime": {
+    "description": "categoryTrueCrime"
+  },
+  "categorySports": "Sports",
+  "@categorySports": {
+    "description": "categorySports"
+  },
+  "categoryBusiness": "Business",
+  "@categoryBusiness": {
+    "description": "categoryBusiness"
+  },
+  "categorySocietyCulture": "Society & Culture",
+  "@categorySocietyCulture": {
+    "description": "categorySocietyCulture"
+  },
+  "categoryTechnology": "Technology",
+  "@categoryTechnology": {
+    "description": "categoryTechnology"
+  },
+  "categoryScience": "Science",
+  "@categoryScience": {
+    "description": "categoryScience"
+  },
+  "categoryHealthFitness": "Health & Fitness",
+  "@categoryHealthFitness": {
+    "description": "categoryHealthFitness"
+  },
+  "categoryHistory": "History",
+  "@categoryHistory": {
+    "description": "categoryHistory"
+  },
+  "categoryEducation": "Education",
+  "@categoryEducation": {
+    "description": "categoryEducation"
+  },
+  "categoryTvFilm": "TV & Film",
+  "@categoryTvFilm": {
+    "description": "categoryTvFilm"
+  },
+  "categoryMusic": "Music",
+  "@categoryMusic": {
+    "description": "categoryMusic"
+  },
+  "categoryArts": "Arts",
+  "@categoryArts": {
+    "description": "categoryArts"
+  },
+  "categoryFiction": "Fiction",
+  "@categoryFiction": {
+    "description": "categoryFiction"
+  },
+  "categoryLeisure": "Leisure",
+  "@categoryLeisure": {
+    "description": "categoryLeisure"
+  },
+  "categoryReligion": "Religion & Spirituality",
+  "@categoryReligion": {
+    "description": "categoryReligion"
+  },
+  "categoryKidsFamily": "Kids & Family",
+  "@categoryKidsFamily": {
+    "description": "categoryKidsFamily"
+  },
+  "categoryGovernment": "Government",
+  "@categoryGovernment": {
+    "description": "categoryGovernment"
+  },
+  "developerInvitation": "Want your app built with this much care? Let's work together.",
+  "@developerInvitation": {
+    "description": "developerInvitation"
+  },
+  "welcomeLegal": "By continuing you agree to the <link>Terms</link> and <link>Privacy Policy</link>.",
+  "@welcomeLegal": {
+    "description": "welcomeLegal"
+  },
+  "importBody": "Export your subscriptions from your old, less favorite podcast app, import the file here, and relax. We’ll take it from there.",
+  "@importBody": {
+    "description": "importBody"
+  },
+  "importFileHelp": "Poke around your old app’s settings for “Export”. It gives you a small file (often ending in .opml) with all your shows in it. That’s the one.",
+  "@importFileHelp": {
+    "description": "importFileHelp"
+  },
+  "noImportedShowsBody": "We couldn’t find any of these shows. They might be private, paid, or gone for good.",
+  "@noImportedShowsBody": {
+    "description": "noImportedShowsBody"
+  },
+  "launchFailedBody": "Close it from the app switcher and open it again. We've been alerted and are fixing it.",
+  "@launchFailedBody": {
+    "description": "launchFailedBody"
+  },
+  "emptyExportBody": "Your bag is empty. Follow a few shows and they’ll be ready to go wherever you do.",
+  "@emptyExportBody": {
+    "description": "emptyExportBody"
+  },
+  "onboardingBody": "These are trending with listeners around you. Tap the ones you like and we’ll shape your feed around them.",
+  "@onboardingBody": {
+    "description": "onboardingBody"
+  },
+  "emailCopied": "{email} copied",
+  "@emailCopied": {
+    "description": "emailCopied",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "noMailApp": "No mail app. Write to {email}",
+  "@noMailApp": {
+    "description": "noMailApp",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "versionLabel": "Version {version}",
+  "@versionLabel": {
+    "description": "versionLabel",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "showByAuthor": "{title} by {author}",
+  "@showByAuthor": {
+    "description": "showByAuthor",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "followShowByAuthor": "Follow {title} by {author}",
+  "@followShowByAuthor": {
+    "description": "followShowByAuthor",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      }
+    }
+  },
+  "quotedShow": "“{title}”?",
+  "@quotedShow": {
+    "description": "quotedShow",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "followFailed": "Couldn’t follow {title}. Try again.",
+  "@followFailed": {
+    "description": "followFailed",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "matchingProgress": "{current} of {total}",
+  "@matchingProgress": {
+    "description": "matchingProgress",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "resubscribed": "Resubscribed to {title}",
+  "@resubscribed": {
+    "description": "resubscribed",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "unsubscribed": "Unsubscribed from {title}",
+  "@unsubscribed": {
+    "description": "unsubscribed",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "showsAdded": "{count, plural, =1{1 show added} other{{count} shows added}}",
+  "@showsAdded": {
+    "description": "showsAdded",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showsExported": "{count, plural, =1{Your 1 show is saved. The door’s always open.} other{Your {count} shows are saved. The door’s always open.}}",
+  "@showsExported": {
+    "description": "showsExported",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followShows": "{count, plural, =0{Pick a show to continue} =1{Follow 1 show} other{Follow {count} shows}}",
+  "@followShows": {
+    "description": "followShows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unsureShows": "{count, plural, =1{Not sure about 1 show, help us out below.} other{Not sure about {count} shows, help us out below.}}",
+  "@unsureShows": {
+    "description": "unsureShows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showsMovedIn": "{count, plural, =1{1 show moved in} other{{count} shows moved in}}",
+  "@showsMovedIn": {
+    "description": "showsMovedIn",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreShowsMovedIn": "{count, plural, =0{Thanks for helping out.} =1{1 more show moved in.} other{{count} more shows moved in.}}",
+  "@moreShowsMovedIn": {
+    "description": "moreShowsMovedIn",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importFailedBody": "Make sure it’s the file your old app gave you when you hit “Export”, and that you’re online. Trying again is totally fine.",
+  "@importFailedBody": {
+    "description": "importFailedBody",
+    "placeholders": {}
+  },
+  "language": "Language",
+  "@language": {
+    "description": "language",
+    "placeholders": {}
+  },
+  "today": "Today",
+  "@today": {
+    "description": "today",
+    "placeholders": {}
+  },
+  "yesterday": "Yesterday",
+  "@yesterday": {
+    "description": "yesterday",
+    "placeholders": {}
+  },
+  "playback": "Playback",
+  "@playback": {
+    "description": "playback",
+    "placeholders": {}
+  },
+  "play": "Play",
+  "@play": {
+    "description": "play",
+    "placeholders": {}
+  },
+  "pause": "Pause",
+  "@pause": {
+    "description": "pause",
+    "placeholders": {}
+  },
+  "rewind": "Rewind 10 seconds",
+  "@rewind": {
+    "description": "rewind",
+    "placeholders": {}
+  },
+  "fastForward": "Forward 10 seconds",
+  "@fastForward": {
+    "description": "fastForward",
+    "placeholders": {}
+  },
+  "hoursMinutes": "{hours}h {minutes}m",
+  "@hoursMinutes": {
+    "description": "hoursMinutes",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "hours": "{count}h",
+  "@hours": {
+    "description": "hours",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minutes": "{count}m",
+  "@minutes": {
+    "description": "minutes",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seconds": "{count}s",
+  "@seconds": {
+    "description": "seconds",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "remainingTime": "{time} left",
+  "@remainingTime": {
+    "description": "remainingTime",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncLine0": "Googling…",
+  "@syncLine0": {
+    "description": "syncLine0",
+    "placeholders": {}
+  },
+  "syncLine1": "Fluttering…",
+  "@syncLine1": {
+    "description": "syncLine1",
+    "placeholders": {}
+  },
+  "syncLine2": "Bunning…",
+  "@syncLine2": {
+    "description": "syncLine2",
+    "placeholders": {}
+  },
+  "syncLine3": "Morphing…",
+  "@syncLine3": {
+    "description": "syncLine3",
+    "placeholders": {}
+  },
+  "syncLine4": "Springing…",
+  "@syncLine4": {
+    "description": "syncLine4",
+    "placeholders": {}
+  },
+  "syncLine5": "Squishing…",
+  "@syncLine5": {
+    "description": "syncLine5",
+    "placeholders": {}
+  },
+  "syncLine6": "Wiggling…",
+  "@syncLine6": {
+    "description": "syncLine6",
+    "placeholders": {}
+  },
+  "syncLine7": "Blooming…",
+  "@syncLine7": {
+    "description": "syncLine7",
+    "placeholders": {}
+  },
+  "syncLine8": "Tuning in…",
+  "@syncLine8": {
+    "description": "syncLine8",
+    "placeholders": {}
+  },
+  "syncLine9": "Mic check…",
+  "@syncLine9": {
+    "description": "syncLine9",
+    "placeholders": {}
+  },
+  "syncLine10": "Rewinding…",
+  "@syncLine10": {
+    "description": "syncLine10",
+    "placeholders": {}
+  },
+  "syncLine11": "Buffering…",
+  "@syncLine11": {
+    "description": "syncLine11",
+    "placeholders": {}
+  },
+  "syncLine12": "Recording…",
+  "@syncLine12": {
+    "description": "syncLine12",
+    "placeholders": {}
+  },
+  "syncLine13": "Listening…",
+  "@syncLine13": {
+    "description": "syncLine13",
+    "placeholders": {}
+  },
+  "cancel": "Cancel",
+  "terms": "Terms",
+  "@cancel": {
+    "description": "cancel"
+  },
+  "@terms": {
+    "description": "terms"
+  }
+}

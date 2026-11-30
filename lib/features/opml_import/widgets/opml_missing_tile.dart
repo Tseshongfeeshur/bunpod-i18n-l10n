@@ -76,7 +76,7 @@ class _OpmlMissingTileState extends State<OpmlMissingTile> {
                             style: tt.bodyLarge,
                           ),
                           Text(
-                            'Usually private, paid, or ended',
+                            context.l10n.missingShowReason,
                             style: tt.bodySmall?.copyWith(
                               color: cs.onSurfaceVariant,
                             ),
@@ -108,7 +108,7 @@ class _OpmlMissingTileState extends State<OpmlMissingTile> {
                     Padding(
                       padding: const .fromLTRB(54, 6, 8, 6),
                       child: Text(
-                        feed.title ?? 'Untitled show',
+                        feed.title ?? context.l10n.untitledShow,
                         maxLines: 1,
                         overflow: .ellipsis,
                         style: tt.bodyMedium?.copyWith(

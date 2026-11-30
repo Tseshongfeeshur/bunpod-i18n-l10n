@@ -101,7 +101,7 @@ class _VersionarteWrapperState extends State<VersionarteWrapper> {
     if (status == VersionarteStatus.inactive) {
       return AppUnavailablePage(
         key: const ValueKey<String>('versionarte-unavailable'),
-        message: state?.getMessageForLanguage('en'),
+        message: localizedMaintenanceMessage(state, context.l10n),
         checking: _checking,
         onRetry: _check,
       );
@@ -120,4 +120,18 @@ class _VersionarteWrapperState extends State<VersionarteWrapper> {
       key: ValueKey<String>('versionarte-clear'),
     );
   }
+}
+
+String? localizedMaintenanceMessage(
+  VersionarteResult? result,
+  AppLocalizations l10n,
+) {
+  final codes = l10n.localeName.startsWith('zh')
+      ? ['zh_Hans', 'zh-CN', 'zh', 'en']
+      : ['en'];
+  for (final code in codes) {
+    final message = result?.getMessageForLanguage(code);
+    if (message != null && message.trim().isNotEmpty) return message;
+  }
+  return null;
 }

@@ -23,12 +23,15 @@ class Feed {
 
 class FeedDateGroup {
   const FeedDateGroup({
-    required this.label,
+    required this.id,
     required this.episodes,
   });
 
-  final String label;
+  final String id;
   final List<Episode> episodes;
+
+  String localizedLabel(AppLocalizations l10n) =>
+      LocalizedFormat.bucketLabel(id, l10n);
 
   static List<FeedDateGroup> group(List<Episode> episodes) {
     final Map<String, List<Episode>> groups = {};
@@ -38,8 +41,8 @@ class FeedDateGroup {
     }
 
     return [
-      for (final MapEntry(key: label, value: group) in groups.entries)
-        FeedDateGroup(label: label, episodes: group),
+      for (final MapEntry(key: id, value: group) in groups.entries)
+        FeedDateGroup(id: id, episodes: group),
     ];
   }
 }

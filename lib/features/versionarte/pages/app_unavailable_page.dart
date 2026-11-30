@@ -1,6 +1,7 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_loading_indicator/expressive_loading_indicator.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:motor/motor.dart';
 
@@ -47,8 +48,8 @@ class AppUnavailablePage extends StatelessWidget {
         opacity: 0.65,
       ),
       eyebrow: const _MaintenanceChip(),
-      title: 'BunPod is taking a short break',
-      body: message ?? 'Back before your next episode ends.',
+      title: context.l10n.maintenanceTitle,
+      body: message ?? context.l10n.maintenanceBody,
       titleStyle: text.headlineMedium?.copyWith(
         color: cs.onSurfaceVariant,
         fontWeight: FontWeight.w700,
@@ -79,11 +80,11 @@ class AppUnavailablePage extends StatelessWidget {
                       child: LoadingIndicator(
                         activeIndicatorColor: cs.onSurfaceVariant,
                         containerColor: Colors.transparent,
-                        semanticsLabel: 'Checking',
+                        semanticsLabel: context.l10n.checking,
                       ),
                     ),
                   )
-                : const Text('Try again'),
+                : Text(context.l10n.tryAgain),
           ),
         ),
       ],
@@ -107,7 +108,7 @@ class _MaintenanceChip extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(10, 6, 16, 6),
         decoration: ShapeDecoration(
           color: cs.surfaceContainerHigh,
-          shape: const StadiumBorder(),
+          shape: StadiumBorder(),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -119,7 +120,7 @@ class _MaintenanceChip extends StatelessWidget {
             ),
             const SizedBox(width: 7),
             Text(
-              'Maintenance',
+              context.l10n.maintenance,
               style: text.labelLarge?.copyWith(
                 color: cs.onSurfaceVariant,
                 fontWeight: FontWeight.w700,

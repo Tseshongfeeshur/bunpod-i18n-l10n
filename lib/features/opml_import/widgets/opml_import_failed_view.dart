@@ -19,16 +19,13 @@ class OpmlImportFailedView extends StatelessWidget {
         mainAxisAlignment: .end,
         crossAxisAlignment: .stretch,
         children: [
-          const OpmlImportHero(
-            title: 'That didn’t work',
-            message:
-                'Make sure it’s the file your old app gave you when you hit '
-                '“Export”, and that you’re online. Trying again is totally '
-                'fine.',
+          OpmlImportHero(
+            title: context.l10n.operationFailed,
+            message: context.l10n.importFailedBody,
           ),
           64.gap,
           ExpressiveActionButton(
-            label: 'Choose file',
+            label: context.l10n.chooseFile,
             icon: Icons.upload_file_rounded,
             onTap: onPick,
             background: cs.primary,

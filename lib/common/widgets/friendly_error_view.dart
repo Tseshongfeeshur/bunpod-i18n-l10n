@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:bunpod/common/l10n/localization.dart';
+
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -12,7 +14,7 @@ import 'package:flutter/services.dart';
 /// Adapts to the space the broken widget occupied: a full layout when there
 /// is room, an icon-only badge inside small slots.
 ///
-/// Depends only on the Flutter SDK, so it can be copied into any app as is.
+/// Resolves copy without depending on startup services or a Localizations ancestor.
 class FriendlyErrorView extends StatefulWidget {
   const FriendlyErrorView({
     super.key,
@@ -64,7 +66,7 @@ class _FriendlyErrorViewState extends State<FriendlyErrorView> {
         type: MaterialType.transparency,
         child: Semantics(
           container: true,
-          label: 'Something went wrong. Restarting the app should fix it.',
+          label: context.l10n.errorSemantics,
           child: ExcludeSemantics(
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
@@ -129,7 +131,7 @@ class _FullView extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'Something went wrong',
+          context.l10n.errorTitle,
           textAlign: TextAlign.center,
           style: tt.titleLarge?.copyWith(
             color: cs.onPrimaryContainer,
@@ -138,7 +140,7 @@ class _FullView extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Restarting the app should fix it.',
+          context.l10n.errorBody,
           textAlign: TextAlign.center,
           style: tt.bodyMedium?.copyWith(
             color: cs.onPrimaryContainer.withValues(alpha: 0.75),
@@ -206,7 +208,7 @@ class _CompactView extends StatelessWidget {
                 copied: copied,
               ),
               if (kDebugMode) ...[
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 SizedBox(
                   width: 240,
                   child: _DebugText(

@@ -1,6 +1,7 @@
 import 'package:bunpod/bunpod.dart';
 import 'package:expressive_sheet/expressive_sheet.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:expressive_shapes/expressive_shapes.dart';
 
@@ -149,8 +150,8 @@ class StyledSheet extends StatelessWidget {
                     onPressed: () {
                       Navigator.of(context).pop(false);
                     },
-                    child: const Text(
-                      'Cancel',
+                    child: Text(
+                      context.l10n.cancel,
                     ),
                   ),
                 ),

@@ -1,5 +1,6 @@
 import 'package:bunpod/bunpod.dart';
-import 'package:material_ui/material_ui.dart' hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
+import 'package:material_ui/material_ui.dart'
+    hide MaterialShapes, MaterialShapeBorder, RoundedPolygon, CornerRounding;
 import 'package:expressive_shapes/expressive_shapes.dart';
 import 'package:motor/motor.dart';
 
@@ -41,7 +42,7 @@ class OnboardingShowItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: '$title by $author',
+      label: context.l10n.showByAuthor(title, author),
       child: GestureDetector(
         behavior: .opaque,
         onTap: onTap,
