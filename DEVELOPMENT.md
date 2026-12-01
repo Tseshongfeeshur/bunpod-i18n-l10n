@@ -83,3 +83,34 @@ Query parameters and authentication headers are preserved. The relay must forwar
 is used locally to compute the signature; it is not sent as a header. Apple,
 RSS, cover images, and audio URLs do not use this relay. API credentials remain
 required. Already-running requests retain the route they started with.
+
+## Background playback recovery
+
+Transient audio errors keep the media session in `loading` while a single retry
+loop reloads the current URL at the last known position. This avoids reporting
+`idle`, which makes Android AudioService stop its foreground service and release
+its wake lock. Reloads retry up to three times with 1/2/3-second delays and a
+45-second load timeout. Continuous buffering/loading while playing also triggers
+recovery after 45 seconds. Pause, audio-focus interruptions, stop, and switching
+episodes cancel pending retries; they must never start old audio again.
+
+Run `flutter test test/player/player_recovery_test.dart` for service-state and
+recovery regressions. For Android device validation, play an episode with the
+screen off for at least 30 minutes, interrupt and restore the network, then test
+pause and episode switching during recovery. Check that media controls remain
+available during retries and progress does not reset. Recovery start, attempt,
+and result are recorded in Logarte without the audio URL. If a device still
+stalls, capture its media service state and audio logs at the moment of failure,
+before returning to the app; OEM freezing/background network restrictions need
+separate diagnosis from a stream failure.
+
+Release builds must preserve the `audio_service_*` drawable resources via
+`android/app/src/main/res/raw/keep.xml`. The plugin resolves these icons by
+runtime resource names; if resource shrinking removes them, Android 13+ cannot
+build rewind/fast-forward custom actions. Playback state publication then fails
+before the media session is activated or the foreground service is started,
+although ExoPlayer may still produce audio. Check the release APK with
+`aapt2 dump resources <apk>` and confirm `audio_service_fast_rewind`,
+`audio_service_fast_forward`, `audio_service_play_arrow`, and
+`audio_service_pause` are present. AudioService asynchronous platform errors are
+also logged to Logarte and logcat as `BunPod media service error`.
